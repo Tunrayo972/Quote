@@ -10,13 +10,20 @@ const Signup = () => {
     const [pass ,setpass] = useState('')
     const [cpass,setcpass] = useState('') 
     const navigate = useNavigate()
-
+    
     const signup = () => {
+      const emailRegex = /^[A-Za-z]{1,}[0-9]{0,}[@][g]{1}[m]{1}[a]{1}[i]{1}[l][.][c]{1}[o]{1}[m]{1}$/
+      const Copass = /^[A-Za-z0-9]{8,}$/
         if(fname=== "" || lname=== "" || email === "" ||pass==="" || cpass === ""){
             toast.error("Input can't be empty")
+        }else if(!Copass.test(pass)){
+          toast.error("Password must contain atleast 8 characters,contain an upper and lower letter and a number")
         }else if(pass !== cpass){
                 toast.error("Confirm your password")
-        }else{
+        }if(!emailRegex.test(email)){
+          toast.error("please,enter a valid email address")
+        }
+        else{
           let users = JSON.parse(localStorage.getItem('userDetails')) || []
         // Check if email already exists
         const exists = users.some(user => user.email === email)
@@ -48,7 +55,7 @@ const Signup = () => {
         onChange={(e)=>{setlname(e.target.value)}}/>
 
         <input type="email" name='email' placeholder='Email'className='form-control my-2 w-100 my-lg-3 shadow-none' value={email}
-        onChange={(e)=>{setemail(e.target.value)}}/>
+        onChange={(e)=>{setemail(e.target.value)}} required/>
 
         <input type="password" name='password' placeholder='Password' className='form-control my-2 w-100 my-lg-3 shadow-none'value={pass}
         onChange={(e)=>{setpass(e.target.value)}}/>
