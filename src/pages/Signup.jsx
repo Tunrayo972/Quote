@@ -20,7 +20,7 @@ const Signup = () => {
           toast.error("Password must contain atleast 8 characters,contain an upper and lower letter and a number")
         }else if(pass !== cpass){
                 toast.error("Confirm your password")
-        }if(!emailRegex.test(email)){
+        }else if(!emailRegex.test(email)){
           toast.error("please,enter a valid email address")
         }
         else{
